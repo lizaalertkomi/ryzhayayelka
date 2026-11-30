@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Регистрация на Рыжую ёлку — ЛизаАлерт • Республика Коми</title>
+  <title>Регистрация на Рыжую ёлку — ДПСО «ЛизаАлерт» • Республика Коми</title>
   <style>
     :root {
-      --bg-dark: #141416;
-      --card-bg: #1e1e22;
-      --input-bg: #27272c;
-      --border-color: #36363d;
       --la-orange: #ff6b00;
-      --la-orange-hover: #ff8224;
-      --la-orange-glow: rgba(255, 107, 0, 0.25);
-      --text-main: #ffffff;
-      --text-muted: #a1a1aa;
+      --la-orange-hover: #e55e00;
+      --la-orange-glow: rgba(255, 107, 0, 0.35);
+      --bg-dark: #111214;
+      --card-bg: #1a1c20;
+      --input-bg: #24272d;
+      --border-color: #343841;
+      --text-main: #f5f6f8;
+      --text-muted: #9ca3af;
       --success-bg: rgba(34, 197, 94, 0.14);
       --success-border: #22c55e;
       --error-bg: rgba(239, 68, 68, 0.14);
@@ -33,11 +33,8 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-dark);
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(255, 107, 0, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(255, 107, 0, 0.10) 0%, transparent 45%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1f2229 0%, var(--bg-dark) 65%);
       color: var(--text-main);
       min-height: 100vh;
       min-height: 100dvh;
@@ -45,12 +42,13 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: calc(16px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+      padding: max(20px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
       position: relative;
       overflow-x: hidden;
     }
 
-    .snow-container {
+    /* Анимированный снег */
+    .snowflakes {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -60,65 +58,39 @@
 
     .snowflake {
       position: absolute;
-      top: -10px;
-      color: rgba(255, 255, 255, 0.55);
+      top: -24px;
+      color: rgba(255, 255, 255, 0.25);
       user-select: none;
       animation: fall linear infinite;
     }
 
     @keyframes fall {
       0% {
-        transform: translateY(-10vh) translateX(0);
+        transform: translateY(-24px) rotate(0deg);
       }
       100% {
-        transform: translateY(110vh) translateX(18px);
+        transform: translateY(105vh) rotate(360deg);
       }
     }
 
-    .garland {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 14px;
+    /* Основной контейнер */
+    .container {
+      width: 100%;
+      max-width: 480px;
       position: relative;
       z-index: 1;
-      flex-wrap: wrap;
-      max-width: 100%;
-    }
-
-    .bulb {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--la-orange);
-      box-shadow: 0 0 10px var(--la-orange), 0 0 18px var(--la-orange);
-      animation: blink 1.8s infinite alternate;
-    }
-
-    .bulb:nth-child(even) {
-      background: #ffd166;
-      box-shadow: 0 0 10px #ffd166, 0 0 18px #ffd166;
-      animation-delay: 0.9s;
-    }
-
-    @keyframes blink {
-      0% { opacity: 0.45; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1.08); }
     }
 
     .card {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 480px;
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       border-top: 4px solid var(--la-orange);
       border-radius: 20px;
-      padding: 28px 26px 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(255, 107, 0, 0.08);
     }
 
+    /* Шапка с ёлкой и логотипом */
     .header {
       text-align: center;
       margin-bottom: 24px;
@@ -128,26 +100,37 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--la-orange);
-      color: #141416;
-      font-weight: 800;
-      font-size: 11px;
-      letter-spacing: 0.7px;
+      gap: 7px;
+      background: rgba(255, 107, 0, 0.14);
+      border: 1px solid rgba(255, 107, 0, 0.45);
+      color: var(--la-orange);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       margin-bottom: 14px;
-      line-height: 1.3;
       max-width: 100%;
+      line-height: 1.35;
       text-align: center;
     }
 
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      min-width: 7px;
+      background: var(--la-orange);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--la-orange);
+    }
+
     .tree-icon {
-      display: block;
+      width: 60px;
+      height: 60px;
       margin: 0 auto 10px;
-      width: 56px;
-      height: 56px;
-      filter: drop-shadow(0 0 12px var(--la-orange-glow));
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(255, 107, 0, 0.35));
     }
 
     h1 {
@@ -155,7 +138,11 @@
       font-weight: 800;
       line-height: 1.2;
       margin-bottom: 8px;
-      color: var(--text-main);
+      color: #ffffff;
+    }
+
+    h1 span {
+      color: var(--la-orange);
     }
 
     .subtitle {
@@ -164,8 +151,65 @@
       line-height: 1.45;
     }
 
+    /* Новогодняя гирлянда */
+    .garland {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 8px;
+      margin: 18px 0 22px;
+      position: relative;
+    }
+
+    .garland::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 6px;
+      right: 6px;
+      height: 1px;
+      background: var(--border-color);
+      z-index: 0;
+    }
+
+    .bulb {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      position: relative;
+      z-index: 1;
+      animation: twinkle 1.8s infinite alternate;
+    }
+
+    .bulb:nth-child(odd) {
+      background: var(--la-orange);
+      box-shadow: 0 0 8px var(--la-orange);
+    }
+
+    .bulb:nth-child(even) {
+      background: #ffd166;
+      box-shadow: 0 0 8px #ffd166;
+      animation-delay: 0.9s;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Поля формы */
     .form-group {
       margin-bottom: 18px;
+    }
+
+    .form-group.optional-muted {
+      opacity: 0.72;
+      transition: opacity 0.2s ease;
+    }
+
+    .form-group.optional-muted:focus-within,
+    .form-group.optional-muted:has(input:checked) {
+      opacity: 1;
     }
 
     label.field-label {
@@ -173,7 +217,7 @@
       font-size: 14px;
       font-weight: 600;
       margin-bottom: 8px;
-      color: #f4f4f5;
+      color: #e5e7eb;
       line-height: 1.35;
     }
 
@@ -182,7 +226,11 @@
       margin-left: 2px;
     }
 
-    .field-note {
+    label.field-label .req.hidden {
+      display: none;
+    }
+
+    .label-sub {
       display: block;
       font-size: 13px;
       font-weight: 500;
@@ -196,15 +244,22 @@
     select {
       width: 100%;
       height: 50px;
-      padding: 0 15px;
       background: var(--input-bg);
       border: 1.5px solid var(--border-color);
       border-radius: 12px;
+      padding: 0 15px;
       color: var(--text-main);
       font-size: 16px;
-      line-height: normal;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    /* Скрытие стрелочек в поле возраста */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
     }
 
     input[type="number"] {
@@ -212,43 +267,38 @@
       appearance: textfield;
     }
 
-    input[type="number"]::-webkit-outer-spin-button,
-    input[type="number"]::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
     select {
       appearance: none;
       -webkit-appearance: none;
-      -moz-appearance: none;
-      padding-right: 40px;
+      padding-right: 42px;
       cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23ff6b00' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ff6b00' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 14px center;
-      background-size: 18px;
+      background-size: 16px;
     }
 
     select option {
-      background-color: #1e1e22;
-      color: #ffffff;
+      background: #1a1c20;
+      color: #f5f6f8;
     }
 
     input::placeholder {
-      color: #71717a;
+      color: #6b7280;
     }
 
     input:focus,
     select:focus {
       border-color: var(--la-orange);
       box-shadow: 0 0 0 3px var(--la-orange-glow);
+      background-color: #282c34;
     }
 
-    .radio-group {
+    /* Переключатель Да / Нет */
+    .radio-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
     }
 
     .radio-option {
@@ -266,65 +316,75 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 50px;
-      padding: 12px;
+      gap: 8px;
+      height: 50px;
+      padding: 0 12px;
       background: var(--input-bg);
       border: 1.5px solid var(--border-color);
       border-radius: 12px;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
       transition: all 0.2s ease;
       user-select: none;
     }
 
-    .radio-option input[type="radio"]:checked + .radio-tile {
-      border-color: var(--la-orange);
-      background: rgba(255, 107, 0, 0.18);
-      color: var(--text-main);
-      box-shadow: 0 0 0 2px var(--la-orange-glow);
+    .radio-tile:active {
+      transform: scale(0.98);
     }
 
+    .radio-option input[type="radio"]:checked + .radio-tile {
+      background: rgba(255, 107, 0, 0.16);
+      border-color: var(--la-orange);
+      color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.25);
+    }
+
+    .radio-option input[type="radio"]:focus-visible + .radio-tile {
+      outline: 2px solid var(--la-orange);
+      outline-offset: 2px;
+    }
+
+    /* Кнопка отправки */
     .submit-btn {
       width: 100%;
-      min-height: 54px;
-      padding: 14px 20px;
+      height: 54px;
       margin-top: 8px;
-      background: var(--la-orange);
-      color: #141416;
+      background: linear-gradient(135deg, var(--la-orange) 0%, #ff8524 100%);
+      color: #ffffff;
       border: none;
       border-radius: 12px;
       font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
-      box-shadow: 0 8px 24px rgba(255, 107, 0, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 8px 20px rgba(255, 107, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .submit-btn:hover {
-      background: var(--la-orange-hover);
-    }
-
-    .submit-btn:active {
+    .submit-btn:active:not(:disabled) {
       transform: scale(0.985);
     }
 
     .submit-btn:disabled {
       opacity: 0.65;
       cursor: not-allowed;
-      transform: none;
     }
 
+    /* Статус отправки */
     .status-box {
-      display: none;
       margin-top: 16px;
-      padding: 14px 16px;
+      padding: 15px 16px;
       border-radius: 12px;
       font-size: 15px;
       font-weight: 600;
       line-height: 1.4;
+      display: none;
       text-align: center;
     }
 
@@ -332,70 +392,56 @@
       display: block;
       background: var(--success-bg);
       border: 1px solid var(--success-border);
-      color: #86efac;
+      color: #bbf7d0;
     }
 
     .status-box.error {
       display: block;
       background: var(--error-bg);
       border: 1px solid var(--error-border);
-      color: #fca5a5;
+      color: #fecaca;
     }
 
     .footer-note {
-      position: relative;
-      z-index: 1;
       text-align: center;
       margin-top: 18px;
-      padding: 0 12px;
-      font-size: 12px;
-      color: #71717a;
+      font-size: 12.5px;
+      color: var(--text-muted);
       line-height: 1.4;
     }
 
+    /* Адаптация под узкие экраны смартфонов */
     @media (max-width: 420px) {
       body {
-        padding: calc(12px + env(safe-area-inset-top)) 10px calc(20px + env(safe-area-inset-bottom));
-      }
-
-      .garland {
-        gap: 10px;
-        margin-bottom: 10px;
-      }
-
-      .bulb {
-        width: 8px;
-        height: 8px;
+        padding: max(12px, env(safe-area-inset-top)) 10px max(18px, env(safe-area-inset-bottom)) 10px;
       }
 
       .card {
-        padding: 22px 16px 20px;
+        padding: 22px 16px;
         border-radius: 16px;
       }
 
       .badge {
-        font-size: 10px;
-        letter-spacing: 0.4px;
-        padding: 6px 10px;
-        margin-bottom: 12px;
+        font-size: 10.5px;
+        padding: 5px 10px;
+        gap: 6px;
       }
 
       .tree-icon {
-        width: 48px;
-        height: 48px;
-        margin-bottom: 8px;
+        width: 52px;
+        height: 52px;
       }
 
       h1 {
-        font-size: 21px;
+        font-size: 22px;
       }
 
       .subtitle {
         font-size: 13px;
       }
 
-      .header {
-        margin-bottom: 20px;
+      .garland {
+        margin: 14px 0 18px;
       }
 
       .form-group {
@@ -404,7 +450,10 @@
 
       label.field-label {
         font-size: 13.5px;
-        margin-bottom: 6px;
+      }
+
+      .label-sub {
+        font-size: 12.5px;
       }
 
       input[type="text"],
@@ -413,203 +462,258 @@
       select,
       .radio-tile {
         height: 48px;
-        min-height: 48px;
-      }
-
-      .radio-group {
-        gap: 10px;
       }
 
       .submit-btn {
-        min-height: 50px;
+        height: 52px;
         font-size: 15.5px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="snow-container" id="snow"></div>
 
-  <div class="garland" aria-hidden="true">
-    <div class="bulb"></div>
-    <div class="bulb"></div>
-    <div class="bulb"></div>
-    <div class="bulb"></div>
-    <div class="bulb"></div>
-    <div class="bulb"></div>
-    <div class="bulb"></div>
-    <div class="bulb"></div>
-    <div class="bulb"></div>
-    <div class="bulb"></div>
-  </div>
+  <!-- Снегопад -->
+  <div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
 
-  <main class="card">
-    <div class="header">
-      <div class="badge">ДПСО «ЛизаАлерт» • Республика Коми</div>
+  <main class="container">
+    <div class="card">
+      <div class="header">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>ДПСО «ЛизаАлерт» • Республика Коми</span>
+        </div>
 
-      <svg class="tree-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M32 4L34.4 9.2L40 9.9L35.9 13.8L36.9 19.4L32 16.7L27.1 19.4L28.1 13.8L24 9.9L29.6 9.2L32 4Z" fill="#FFD166"/>
-        <path d="M32 15L18 31H25L14 44H22L11 56H53L42 44H50L39 31H46L32 15Z" fill="#FF6B00"/>
-        <rect x="28" y="56" width="8" height="6" rx="1.5" fill="#8D5524"/>
-        <circle cx="28" cy="27" r="2" fill="#FFFFFF"/>
-        <circle cx="36" cy="36" r="2.2" fill="#FFD166"/>
-        <circle cx="24" cy="41" r="2" fill="#FFFFFF"/>
-        <circle cx="38" cy="49" r="2.4" fill="#FFD166"/>
-        <circle cx="22" cy="51" r="2.2" fill="#FFFFFF"/>
-      </svg>
+        <!-- Новогодняя рыжая ёлочка -->
+        <svg class="tree-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 4L34.4 9.2L40 9.9L35.9 13.8L36.9 19.4L32 16.7L27.1 19.4L28.1 13.8L24 9.9L29.6 9.2L32 4Z" fill="#FFD166"/>
+          <path d="M32 16L17 33H25L13 47H51L39 33H47L32 16Z" fill="#FF6B00"/>
+          <path d="M32 16L22 28H42L32 16Z" fill="#FF8524"/>
+          <rect x="28" y="47" width="8" height="10" rx="2" fill="#8D5524"/>
+          <circle cx="27" cy="29" r="2.2" fill="#FFF3B0"/>
+          <circle cx="36" cy="37" r="2.5" fill="#FFF3B0"/>
+          <circle cx="23" cy="42" r="2.3" fill="#FFF3B0"/>
+          <circle cx="41" cy="43" r="2.2" fill="#FFF3B0"/>
+        </svg>
 
-      <h1>Регистрация на Рыжую ёлку</h1>
-      <p class="subtitle">Новогодний утренник для детей от поисково-спасательного отряда «ЛизаАлерт»</p>
-    </div>
+        <h1>Регистрация на <span>Рыжую ёлку</span></h1>
+        <p class="subtitle">Заполните анкету для участия в новогоднем детском утреннике отряда</p>
 
-    <form id="elkaForm">
-      <div class="form-group">
-        <label class="field-label" for="city">Город посещения Ёлки <span class="req">*</span></label>
-        <select id="city" name="city" required>
-          <option value="" disabled selected>Выберите город</option>
-          <option value="Сыктывкар">Сыктывкар</option>
-          <option value="Ухта">Ухта</option>
-          <option value="Печора">Печора</option>
-          <option value="Корткерос">Корткерос</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="field-label" for="eventDate">Дата мероприятия <span class="req">*</span></label>
-        <select id="eventDate" name="eventDate" required>
-          <option value="" disabled selected>Выберите дату</option>
-          <option value="19 декабря 2026">19 декабря 2026</option>
-          <option value="20 декабря 2026">20 декабря 2026</option>
-          <option value="22 декабря 2026">22 декабря 2026</option>
-          <option value="24 декабря 2026">24 декабря 2026</option>
-          <option value="26 декабря 2026">26 декабря 2026</option>
-          <option value="27 декабря 2026">27 декабря 2026</option>
-          <option value="29 декабря 2026">29 декабря 2026</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="field-label" for="childName">Имя ребёнка <span class="req">*</span></label>
-        <input
-          type="text"
-          id="childName"
-          name="childName"
-          placeholder="Например: Артём"
-          autocomplete="given-name"
-          required
-        />
-      </div>
-
-      <div class="form-group">
-        <label class="field-label" for="childAge">Возраст <span class="req">*</span></label>
-        <input
-          type="number"
-          id="childAge"
-          name="childAge"
-          min="1"
-          max="17"
-          inputmode="numeric"
-          placeholder="Полных лет"
-          required
-        />
-      </div>
-
-      <div class="form-group">
-        <label class="field-label" for="parentPhone">Ваш номер для связи <span class="req">*</span></label>
-        <input
-          type="tel"
-          id="parentPhone"
-          name="parentPhone"
-          inputmode="tel"
-          autocomplete="tel"
-          placeholder="+7 (999) 000-00-00"
-          required
-        />
-      </div>
-
-      <div class="form-group">
-        <label class="field-label">
-          Посетите ли Вы родительское собрание?<span class="req">*</span>
-          <span class="field-note">(только для г. Сыктывкар)</span>
-        </label>
-        <div class="radio-group">
-          <label class="radio-option">
-            <input type="radio" name="parentMeeting" value="Да" required />
-            <span class="radio-tile">Да</span>
-          </label>
-          <label class="radio-option">
-            <input type="radio" name="parentMeeting" value="Нет" required />
-            <span class="radio-tile">Нет</span>
-          </label>
+        <div class="garland" aria-hidden="true">
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+          <span class="bulb"></span>
+          <span class="bulb"></span>
         </div>
       </div>
 
-      <button type="submit" class="submit-btn" id="submitBtn">Зарегистрироваться</button>
-      <div class="status-box" id="statusBox" role="status" aria-live="polite"></div>
-    </form>
-  </main>
+      <form id="elkaForm">
+        <div class="form-group">
+          <label class="field-label" for="city">
+            Город посещения Ёлки <span class="req">*</span>
+          </label>
+          <select id="city" name="city" required>
+            <option value="" disabled selected>Выберите город</option>
+            <option value="Сыктывкар">Сыктывкар</option>
+            <option value="Ухта">Ухта</option>
+            <option value="Печора">Печора</option>
+            <option value="Корткерос">Корткерос</option>
+          </select>
+        </div>
 
-  <div class="footer-note">Безопасный Новый год вместе с «ЛизаАлерт» • Республика Коми</div>
+        <div class="form-group">
+          <label class="field-label" for="eventDate">
+            Дата мероприятия <span class="req">*</span>
+          </label>
+          <select id="eventDate" name="eventDate" required>
+            <option value="" disabled selected>Выберите дату</option>
+            <option value="19 декабря 2026">19 декабря 2026</option>
+            <option value="20 декабря 2026">20 декабря 2026</option>
+            <option value="22 декабря 2026">22 декабря 2026</option>
+            <option value="24 декабря 2026">24 декабря 2026</option>
+            <option value="26 декабря 2026">26 декабря 2026</option>
+            <option value="27 декабря 2026">27 декабря 2026</option>
+            <option value="29 декабря 2026">29 декабря 2026</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="childName">
+            Имя ребёнка <span class="req">*</span>
+          </label>
+          <input
+            type="text"
+            id="childName"
+            name="childName"
+            placeholder="Например: Артём"
+            autocomplete="given-name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="childAge">
+            Возраст <span class="req">*</span>
+          </label>
+          <input
+            type="number"
+            id="childAge"
+            name="childAge"
+            placeholder="Полных лет (например: 6)"
+            inputmode="numeric"
+            min="0"
+            max="18"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="parentPhone">
+            Ваш номер для связи <span class="req">*</span>
+          </label>
+          <input
+            type="tel"
+            id="parentPhone"
+            name="parentPhone"
+            placeholder="+7 (999) 123-45-67"
+            inputmode="tel"
+            autocomplete="tel"
+            required
+          />
+        </div>
+
+        <div class="form-group" id="meetingGroup">
+          <label class="field-label">
+            Посетите ли Вы родительское собрание?<span class="req" id="meetingReq">*</span>
+            <span class="label-sub">(только для г. Сыктывкар)</span>
+          </label>
+          <div class="radio-grid">
+            <label class="radio-option">
+              <input type="radio" name="parentMeeting" id="meetingYes" value="Да" required />
+              <span class="radio-tile">Да</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="parentMeeting" id="meetingNo" value="Нет" />
+              <span class="radio-tile">Нет</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span>Зарегистрироваться</span>
+        </button>
+
+        <div class="status-box" id="statusBox" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <p class="footer-note">Безопасный Новый год вместе с «ЛизаАлерт» • Республика Коми</p>
+  </main>
 
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzuuFNNbp7osWIZRQgcTL8iUDX2yYSX_I56NiSozHTjWZSXO_KZEoeOfq9zAbDnX30-/exec";
 
+    // Генерация снежинок
     (function createSnow() {
-      const container = document.getElementById("snow");
-      const count = window.innerWidth < 480 ? 18 : 32;
+      const container = document.getElementById("snowflakes");
+      const symbols = ["❄", "❅", "❆", "•"];
+      const count = window.innerWidth < 480 ? 18 : 28;
+
       for (let i = 0; i < count; i++) {
         const flake = document.createElement("div");
         flake.className = "snowflake";
-        flake.textContent = "❄";
+        flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
         flake.style.left = Math.random() * 100 + "vw";
         flake.style.fontSize = (Math.random() * 10 + 10) + "px";
-        flake.style.animationDuration = (Math.random() * 6 + 6) + "s";
+        flake.style.opacity = (Math.random() * 0.4 + 0.15).toFixed(2);
+        flake.style.animationDuration = (Math.random() * 8 + 7) + "s";
         flake.style.animationDelay = (Math.random() * 6) + "s";
         container.appendChild(flake);
       }
     })();
 
+    // Управление обязательностью пункта про родительское собрание в зависимости от города
+    const citySelect = document.getElementById("city");
+    const meetingYes = document.getElementById("meetingYes");
+    const meetingNo = document.getElementById("meetingNo");
+    const meetingReq = document.getElementById("meetingReq");
+    const meetingGroup = document.getElementById("meetingGroup");
+
+    function updateMeetingRequirement() {
+      const selectedCity = citySelect.value;
+      const isSyktyvkar = selectedCity === "Сыктывкар";
+
+      if (isSyktyvkar || selectedCity === "") {
+        meetingYes.required = true;
+        meetingReq.classList.remove("hidden");
+        meetingGroup.classList.remove("optional-muted");
+      } else {
+        meetingYes.required = false;
+        meetingYes.checked = false;
+        meetingNo.checked = false;
+        meetingReq.classList.add("hidden");
+        meetingGroup.classList.add("optional-muted");
+      }
+    }
+
+    citySelect.addEventListener("change", updateMeetingRequirement);
+
+    // Отправка формы
     const form = document.getElementById("elkaForm");
     const submitBtn = document.getElementById("submitBtn");
     const statusBox = document.getElementById("statusBox");
 
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Отправка заявки...";
       statusBox.className = "status-box";
       statusBox.textContent = "";
 
       const selectedDate = document.getElementById("eventDate").value;
-      const formData = new URLSearchParams();
-      formData.append("city", document.getElementById("city").value);
-      formData.append("eventDate", selectedDate);
-      formData.append("date", selectedDate);
-      formData.append("childName", document.getElementById("childName").value.trim());
-      formData.append("childAge", document.getElementById("childAge").value.trim());
-      formData.append("parentPhone", document.getElementById("parentPhone").value.trim());
+      const selectedCity = citySelect.value;
+      const checkedMeeting = document.querySelector('input[name="parentMeeting"]:checked');
+      const meetingValue = checkedMeeting
+        ? checkedMeeting.value
+        : (selectedCity === "Сыктывкар" ? "" : "Не требуется");
 
-      const meetingChecked = document.querySelector('input[name="parentMeeting"]:checked');
-      formData.append("parentMeeting", meetingChecked ? meetingChecked.value : "");
+      const payload = new URLSearchParams();
+      payload.append("city", selectedCity);
+      payload.append("eventDate", selectedDate);
+      payload.append("date", selectedDate);
+      payload.append("childName", document.getElementById("childName").value.trim());
+      payload.append("childAge", document.getElementById("childAge").value.trim());
+      payload.append("parentPhone", document.getElementById("parentPhone").value.trim());
+      payload.append("parentMeeting", meetingValue);
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = "<span>Отправляем заявку...</span>";
 
       try {
         await fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
-          body: formData
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+          },
+          body: payload.toString()
         });
 
         statusBox.className = "status-box success";
         statusBox.textContent = "Данные формы отправлены";
         form.reset();
+        updateMeetingRequirement();
         statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } catch (err) {
         statusBox.className = "status-box error";
-        statusBox.textContent = "Не удалось отправить заявку. Проверьте подключение к интернету и попробуйте снова.";
+        statusBox.textContent = "Не удалось отправить данные. Проверьте подключение к интернету и попробуйте снова.";
+        statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Зарегистрироваться";
+        submitBtn.innerHTML = "<span>Зарегистрироваться</span>";
       }
     });
   </script>
