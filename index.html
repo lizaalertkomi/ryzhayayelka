@@ -1,11 +1,26 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Регистрация на Рыжую ёлку — ЛизаАлерт Республика Коми</title>
-  <link rel="preload" as="image" href="./fon.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="./fon.jpg" fetchpriority="high">
   <style>
+    :root {
+      --la-orange: #FF6600;
+      --la-orange-hover: #E65C00;
+      --la-orange-glow: rgba(255, 102, 0, 0.35);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-border: rgba(255, 102, 0, 0.35);
+      --text-main: #1E242B;
+      --text-muted: #5A6470;
+      --accent-badge-bg: rgba(255, 102, 0, 0.12);
+      --accent-badge-text: #D95300;
+      --error-bg: rgba(255, 59, 48, 0.12);
+      --error-border: #FF3B30;
+      --error-text: #C92A2A;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -17,21 +32,13 @@
       user-select: none;
     }
 
-    input, select, textarea {
-      -webkit-user-select: text;
-      -moz-user-select: text;
-      -ms-user-select: text;
-      user-select: text;
-    }
-
     html, body {
       width: 100%;
       height: 100%;
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background-color: #c6e0ee;
-      color: #1a1d21;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
       overflow-x: hidden;
+      background-color: #C6E0EE;
     }
 
     /* Полноэкранный фон без обрезки */
@@ -71,9 +78,9 @@
     .snowflake {
       position: absolute;
       top: -40px;
-      color: #ffffff;
-      text-shadow: 0 2px 6px rgba(18, 52, 86, 0.45), 0 0 10px rgba(255, 255, 255, 0.9);
-      user-select: none;
+      color: #FFFFFF;
+      text-shadow: 0 2px 6px rgba(25, 55, 95, 0.35);
+      opacity: 0.92;
       will-change: transform;
       animation-name: snowfall;
       animation-timing-function: linear;
@@ -90,27 +97,28 @@
     }
 
     /* Основной контейнер */
-    .page-container {
+    .page-wrapper {
       position: relative;
-      z-index: 3;
+      z-index: 5;
       min-height: 100vh;
-      width: 100%;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px 12px calc(12px + env(safe-area-inset-bottom));
+      padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
     }
 
-    /* Карточка формы */
+    /* Карточка */
     .card {
       position: relative;
       width: 100%;
       max-width: 470px;
-      background: rgba(255, 255, 255, 0.96);
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
       border-radius: 22px;
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(255, 102, 0, 0.22);
-      padding: 26px 26px 20px;
+      box-shadow: 0 20px 50px rgba(15, 25, 40, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+      padding: 36px 26px 24px;
       overflow: hidden;
     }
 
@@ -119,101 +127,52 @@
       position: absolute;
       top: 0;
       left: 0;
-      right: 0;
-      height: 24px;
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-start;
-      padding: 0 10px;
+      width: 100%;
+      height: 28px;
       pointer-events: none;
-      z-index: 5;
+      z-index: 3;
     }
 
-    .garland::before {
-      content: "";
-      position: absolute;
-      top: -6px;
-      left: -5%;
-      right: -5%;
-      height: 14px;
-      border-bottom: 2px solid #374151;
-      border-radius: 50%;
+    .garland svg {
+      width: 100%;
+      height: 28px;
+      display: block;
     }
 
     .bulb {
-      position: relative;
-      width: 9px;
-      height: 13px;
-      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
-      margin-top: 5px;
-      animation: glowPulse 1.8s infinite alternate ease-in-out;
+      animation: twinkle 1.8s infinite alternate ease-in-out;
+    }
+    .bulb:nth-child(2n) { animation-delay: 0.45s; }
+    .bulb:nth-child(3n) { animation-delay: 0.9s; }
+    .bulb:nth-child(4n) { animation-delay: 1.35s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; }
+      100% { opacity: 1; }
     }
 
-    .bulb::before {
-      content: "";
-      position: absolute;
-      top: -3px;
-      left: 2.5px;
-      width: 4px;
-      height: 3px;
-      background: #1f2937;
-      border-radius: 1px;
-    }
-
-    .bulb:nth-child(4n+1) {
-      background: #ff6600;
-      box-shadow: 0 2px 10px #ff6600;
-      animation-delay: 0s;
-    }
-
-    .bulb:nth-child(4n+2) {
-      background: #eab308;
-      box-shadow: 0 2px 10px #eab308;
-      animation-delay: 0.45s;
-    }
-
-    .bulb:nth-child(4n+3) {
-      background: #10b981;
-      box-shadow: 0 2px 10px #10b981;
-      animation-delay: 0.9s;
-    }
-
-    .bulb:nth-child(4n+4) {
-      background: #ef4444;
-      box-shadow: 0 2px 10px #ef4444;
-      animation-delay: 1.35s;
-    }
-
-    @keyframes glowPulse {
-      0% { opacity: 0.55; filter: brightness(0.9); }
-      100% { opacity: 1; filter: brightness(1.2); }
-    }
-
-    /* Шапка строго по центру */
-    .header-stack {
+    /* Шапка карточки */
+    .header {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      width: 100%;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
-    .org-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 102, 0, 0.12);
-      border: 1px solid rgba(255, 102, 0, 0.35);
-      color: #d95300;
+    .badge {
+      display: inline-block;
+      margin: 0 auto 10px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-badge-bg);
+      border: 1px solid rgba(255, 102, 0, 0.28);
+      color: var(--accent-badge-text);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 5px 13px;
-      border-radius: 999px;
-      margin: 0 auto 8px;
-      text-align: center;
+      line-height: 1.2;
     }
 
     .title-row {
@@ -221,243 +180,70 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin: 0 auto 4px;
+      margin: 0 auto 5px;
       width: 100%;
     }
 
-    .tree-icon {
+    .fox-tree {
       flex-shrink: 0;
-      width: 26px;
-      height: 26px;
-    }
-
-    h1 {
-      font-size: 22px;
-      font-weight: 800;
-      color: #111827;
-      line-height: 1.2;
-      margin: 0;
-      text-align: center;
-    }
-
-    .subtitle {
-      font-size: 13px;
-      color: #4b5563;
-      line-height: 1.35;
-      margin: 0 auto;
-      text-align: center;
-      width: 100%;
-    }
-
-    /* Поля формы */
-    .form-group {
-      margin-bottom: 11px;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: #1f2937;
-      margin-bottom: 4px;
-    }
-
-    .req {
-      color: #ff6600;
-      margin-left: 2px;
-    }
-
-    .sub-hint {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: #d95300;
-      margin-top: 2px;
-      line-height: 1.25;
-    }
-
-    input[type="text"],
-    input[type="number"],
-    input[type="tel"],
-    select {
-      width: 100%;
-      height: 42px;
-      padding: 0 13px;
-      font-size: 15px;
-      font-family: inherit;
-      color: #111827;
-      background-color: #f9fafb;
-      border: 1.5px solid #d1d5db;
-      border-radius: 12px;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-    }
-
-    select {
-      appearance: none;
-      -webkit-appearance: none;
-      padding-right: 36px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      cursor: pointer;
-    }
-
-    input:focus,
-    select:focus {
-      background-color: #ffffff;
-      border-color: #ff6600;
-      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.16);
-    }
-
-    input.field-error,
-    select.field-error {
-      border-color: #ef4444;
-      background-color: #fef2f2;
-      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
-    }
-
-    /* Убираем стрелочки у input[type=number] */
-    input[type="number"]::-webkit-outer-spin-button,
-    input[type="number"]::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    input[type="number"] {
-      -moz-appearance: textfield;
-    }
-
-    .address-box {
-      display: none;
-      margin-top: 6px;
-      padding: 7px 11px;
-      background: rgba(255, 102, 0, 0.08);
-      border-left: 3px solid #ff6600;
-      border-radius: 8px;
-      font-size: 12px;
-      color: #374151;
-      line-height: 1.35;
-    }
-
-    .address-box.visible {
-      display: block;
-    }
-
-    /* Кнопки Да / Нет */
-    .choice-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .choice-btn {
-      height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid #d1d5db;
-      border-radius: 12px;
-      background: #f9fafb;
-      color: #1f2937;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .choice-btn.active {
-      border-color: #ff6600;
-      background: rgba(255, 102, 0, 0.12);
-      color: #d95300;
-      box-shadow: 0 0 0 2px rgba(255, 102, 0, 0.18);
-    }
-
-    .choice-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      background: #e5e7eb;
-      border-color: #d1d5db;
-      color: #9ca3af;
-      box-shadow: none;
-    }
-
-    /* Кнопка отправки */
-    .submit-btn {
-      width: 100%;
-      height: 46px;
-      margin-top: 6px;
-      border: none;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #ff7700 0%, #e65100 100%);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(255, 102, 0, 0.35);
-      transition: transform 0.12s ease, box-shadow 0.2s ease;
-    }
-
-    .submit-btn:hover {
-      box-shadow: 0 10px 24px rgba(255, 102, 0, 0.45);
-    }
-
-    .submit-btn:active {
-      transform: scale(0.985);
-    }
-
-    /* Светящееся красное уведомление об ошибке */
-    .error-banner {
-      display: none;
-      margin-top: 10px;
-      padding: 10px 13px;
-      border-radius: 12px;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1.5px solid #ef4444;
-      color: #b91c1c;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-      box-shadow: 0 0 16px rgba(239, 68, 68, 0.35);
-    }
-
-    .error-banner.visible {
-      display: block;
-    }
-
-    /* Экран подтверждения */
-    .success-screen {
-      display: none;
-      padding: 36px 10px;
-      text-align: center;
-    }
-
-    .success-screen.visible {
-      display: block;
-    }
-
-    .success-box {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 18px 16px;
-      border-radius: 14px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1.5px solid #10b981;
-      color: #065f46;
-      font-size: 16px;
-      font-weight: 800;
-      box-shadow: 0 0 22px rgba(16, 185, 129, 0.35);
     }
 
-    .success-icon {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-      color: #10b981;
+    h1 {
+      font-size: 23px;
+      font-weight: 800;
+      color: #161B22;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      display: block;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      max-width: 100%;
+    }
+
+    /* Плашка закрытой регистрации */
+    .closed-banner {
+      margin-top: 6px;
+      padding: 22px 18px;
+      border-radius: 16px;
+      background: var(--error-bg);
+      border: 1.5px solid var(--error-border);
+      box-shadow: 0 0 24px rgba(255, 59, 48, 0.22);
+      text-align: center;
+    }
+
+    .closed-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: rgba(255, 59, 48, 0.14);
+      color: var(--error-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .closed-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--error-text);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .closed-desc {
+      font-size: 14px;
+      color: var(--text-main);
+      line-height: 1.45;
     }
 
     /* Нижняя подпись */
@@ -465,430 +251,152 @@
       margin-top: 10px;
       padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.9);
-      color: #1f2937;
-      font-size: 11.5px;
-      font-weight: 700;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 102, 0, 0.25);
+      font-size: 12px;
+      font-weight: 600;
+      color: #2B3440;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 14px rgba(15, 25, 40, 0.12);
     }
 
-    /* Адаптация под смартфоны */
     @media (max-width: 600px) {
-      .page-container {
-        padding: 12px 10px calc(14px + env(safe-area-inset-bottom));
-      }
-
       .card {
-        padding: 26px 18px 20px;
+        padding: 34px 18px 22px;
         border-radius: 20px;
       }
-
       h1 {
         font-size: 20px;
       }
-
       .subtitle {
-        font-size: 12.5px;
+        font-size: 13px;
       }
-
-      input[type="text"],
-      input[type="number"],
-      input[type="tel"],
-      select,
-      .choice-btn {
-        height: 48px;
-        font-size: 16px;
-      }
-
-      .submit-btn {
-        height: 50px;
-        font-size: 16px;
+      .badge {
+        font-size: 10px;
+        padding: 4px 10px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="bg-wrapper">
-    <img src="./fon.jpg" alt="" />
+
+  <!-- Полноэкранный фон -->
+  <div class="bg-wrapper" aria-hidden="true">
+    <img src="./fon.jpg" alt="">
   </div>
 
-  <div class="snow-container" id="snowContainer"></div>
+  <!-- Снежинки -->
+  <div class="snow-container" id="snowContainer" aria-hidden="true"></div>
 
-  <div class="page-container">
+  <main class="page-wrapper">
     <div class="card">
+      <!-- Классическая светящаяся гирлянда -->
       <div class="garland" aria-hidden="true">
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <svg viewBox="0 0 480 28" preserveAspectRatio="none">
+          <path d="M0,4 Q60,16 120,6 T240,7 T360,6 T480,5" fill="none" stroke="#3A434E" stroke-width="1.6"/>
+          <circle class="bulb" cx="28" cy="9" r="4.2" fill="#FF6600"/>
+          <circle class="bulb" cx="68" cy="11" r="4.2" fill="#FFD166"/>
+          <circle class="bulb" cx="108" cy="7" r="4.2" fill="#06D6A0"/>
+          <circle class="bulb" cx="148" cy="5" r="4.2" fill="#EF476F"/>
+          <circle class="bulb" cx="188" cy="8" r="4.2" fill="#FF6600"/>
+          <circle class="bulb" cx="228" cy="7" r="4.2" fill="#FFD166"/>
+          <circle class="bulb" cx="268" cy="6" r="4.2" fill="#06D6A0"/>
+          <circle class="bulb" cx="308" cy="9" r="4.2" fill="#EF476F"/>
+          <circle class="bulb" cx="348" cy="6" r="4.2" fill="#FF6600"/>
+          <circle class="bulb" cx="388" cy="5" r="4.2" fill="#FFD166"/>
+          <circle class="bulb" cx="428" cy="8" r="4.2" fill="#06D6A0"/>
+          <circle class="bulb" cx="462" cy="6" r="4.2" fill="#EF476F"/>
+        </svg>
       </div>
 
-      <div id="formWrapper">
-        <div class="header-stack">
-          <div class="org-badge">ДПСО ЛИЗААЛЕРТ РЕСПУБЛИКА КОМИ</div>
-          <div class="title-row">
-            <svg class="tree-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <polygon points="18,1 19.6,4.8 23.7,5.1 20.6,7.8 21.5,11.8 18,9.6 14.5,11.8 15.4,7.8 12.3,5.1 16.4,4.8" fill="#FFB300"/>
-              <polygon points="18,8 10,18 26,18" fill="#FF6600"/>
-              <polygon points="18,14 8,25 28,25" fill="#FF7700"/>
-              <polygon points="18,20 6,31 30,31" fill="#E65100"/>
-              <rect x="15.5" y="31" width="5" height="4" rx="1" fill="#7C2D12"/>
-              <circle cx="15" cy="16" r="1.3" fill="#FFF3E0"/>
-              <circle cx="21" cy="22" r="1.4" fill="#FFD54F"/>
-              <circle cx="13" cy="28" r="1.5" fill="#FFF3E0"/>
-              <circle cx="23" cy="28" r="1.3" fill="#FFD54F"/>
+      <!-- Выровненная по центру шапка -->
+      <div class="header">
+        <div class="badge">ДПСО ЛИЗААЛЕРТ РЕСПУБЛИКА КОМИ</div>
+        <div class="title-row">
+          <span class="fox-tree" aria-hidden="true">
+            <svg width="26" height="28" viewBox="0 0 32 34" fill="none">
+              <polygon points="16,1 18,5 22,5 19,8 20,12 16,9.5 12,12 13,8 10,5 14,5" fill="#FFB703"/>
+              <polygon points="16,8 6,19 26,19" fill="#FF6600"/>
+              <polygon points="16,14 4,26 28,26" fill="#E65C00"/>
+              <rect x="13.5" y="26" width="5" height="6" rx="1" fill="#6D4C41"/>
+              <circle cx="14" cy="16" r="1.4" fill="#FFF3B0"/>
+              <circle cx="19" cy="22" r="1.5" fill="#FFF3B0"/>
+              <circle cx="11" cy="23" r="1.3" fill="#06D6A0"/>
             </svg>
-            <h1>Регистрация на Рыжую ёлку</h1>
-          </div>
-          <p class="subtitle">Новогодний утренник для детей от отряда ЛизаАлерт</p>
+          </span>
+          <h1>Регистрация на Рыжую ёлку</h1>
         </div>
-
-        <form id="regForm" novalidate>
-          <div class="form-group">
-            <label for="citySelect">Город посещения Ёлки <span class="req">*</span></label>
-            <select id="citySelect" name="city">
-              <option value="" selected disabled>Выберите город</option>
-              <option value="Ухта">Ухта</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="dateSelect">Дата и время мероприятия <span class="req">*</span></label>
-            <select id="dateSelect" name="eventDate">
-              <option value="" selected disabled>Сначала выберите город</option>
-            </select>
-            <div class="address-box" id="addressBox"></div>
-          </div>
-
-          <div class="form-group">
-            <label for="childName">Имя ребёнка <span class="req">*</span></label>
-            <input type="text" id="childName" name="childName" placeholder="Например: Артём" autocomplete="off" />
-          </div>
-
-          <div class="form-group">
-            <label for="childAge">Возраст (от 5 до 10 лет) <span class="req">*</span></label>
-            <input type="number" id="childAge" name="childAge" inputmode="numeric" min="5" max="10" placeholder="Полных лет (от 5 до 10)" />
-          </div>
-
-          <div class="form-group">
-            <label for="parentPhone">Ваш номер для связи <span class="req">*</span></label>
-            <input type="tel" id="parentPhone" name="parentPhone" inputmode="tel" placeholder="+7 (___) ___-__-__" maxlength="18" autocomplete="tel" />
-          </div>
-
-          <div class="form-group">
-            <label>
-              Посетите ли Вы родительское собрание?<span class="req" id="meetingReq" style="display:none;">*</span>
-              <span class="sub-hint">(ТОЛЬКО ДЛЯ Г.СЫКТЫВКАР, остальным городам нажимать не надо)</span>
-            </label>
-            <div class="choice-group">
-              <button type="button" class="choice-btn" id="btnYes" data-val="Да" disabled>Да</button>
-              <button type="button" class="choice-btn" id="btnNo" data-val="Нет" disabled>Нет</button>
-            </div>
-            <input type="hidden" id="parentMeeting" name="parentMeeting" value="Не требуется" />
-          </div>
-
-          <button type="submit" class="submit-btn" id="submitBtn">Зарегистрироваться</button>
-          <div class="error-banner" id="errorBanner"></div>
-        </form>
+        <p class="subtitle">Новогодний утренник для детей от отряда ЛизаАлерт</p>
       </div>
 
-      <div class="success-screen" id="successScreen">
-        <div class="success-box">
-          <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polyline points="8.5 12.5 11 15 16 9.5"></polyline>
+      <!-- Сообщение о полном закрытии регистрации -->
+      <div class="closed-banner" role="status">
+        <div class="closed-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
-          <span>Данные формы отправлены</span>
         </div>
+        <div class="closed-title">Регистрация закрыта</div>
+        <div class="closed-desc">Запись на новогодний утренник во всех городах Республики Коми завершена. Спасибо за ваш интерес!</div>
       </div>
     </div>
 
     <div class="footer-note">Безопасный Новый год вместе с ЛизаАлерт • Республика Коми</div>
-  </div>
+  </main>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzuuFNNbp7osWIZRQgcTL8iUDX2yYSX_I56NiSozHTjWZSXO_KZEoeOfq9zAbDnX30-/exec";
+    // Генерация снежинок
+    (function initSnow() {
+      const container = document.getElementById("snowContainer");
+      const isMobile = window.innerWidth <= 600;
+      const count = isMobile ? 22 : 38;
+      const symbols = ["❄", "❅", "❆", "•"];
 
-    // Защита от ПКМ, F12 и копирования
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = symbols[i % symbols.length];
+
+        const size = isMobile
+          ? Math.floor(Math.random() * 14) + 14
+          : Math.floor(Math.random() * 16) + 16;
+        const left = Math.random() * 100;
+        const duration = (Math.random() * 7 + 7).toFixed(2);
+        const delay = (-Math.random() * 14).toFixed(2);
+        const drift = (Math.random() * 50 - 25).toFixed(0) + "px";
+
+        flake.style.fontSize = size + "px";
+        flake.style.left = left + "%";
+        flake.style.animationDuration = duration + "s";
+        flake.style.animationDelay = delay + "s";
+        flake.style.setProperty("--drift", drift);
+
+        container.appendChild(flake);
+      }
+    })();
+
+    // Блокировка ПКМ, F12 и копирования
     document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("copy", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("cut", function (e) {
       e.preventDefault();
     });
 
     document.addEventListener("keydown", function (e) {
       if (
         e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["I", "i", "J", "j", "C", "c"].includes(e.key)) ||
-        (e.ctrlKey && ["U", "u", "S", "s"].includes(e.key))
+        (e.ctrlKey && e.shiftKey && ["I", "J", "C", "i", "j", "c"].includes(e.key)) ||
+        (e.ctrlKey && ["U", "S", "A", "C", "X", "u", "s", "a", "c", "x"].includes(e.key))
       ) {
         e.preventDefault();
       }
-    });
-
-    document.addEventListener("copy", function (e) {
-      const tag = document.activeElement ? document.activeElement.tagName : "";
-      if (tag !== "INPUT" && tag !== "TEXTAREA") {
-        e.preventDefault();
-      }
-    });
-
-    // Генерация снежинок
-    (function createSnow() {
-      const container = document.getElementById("snowContainer");
-      const isMobile = window.innerWidth <= 600;
-      const count = isMobile ? 22 : 38;
-      const chars = ["❄", "❅", "❆", "•"];
-
-      for (let i = 0; i < count; i++) {
-        const flake = document.createElement("div");
-        flake.className = "snowflake";
-        flake.textContent = chars[i % chars.length];
-        const size = isMobile ? (14 + Math.random() * 14) : (16 + Math.random() * 16);
-        const left = Math.random() * 100;
-        const duration = 7 + Math.random() * 9;
-        const delay = -(Math.random() * duration);
-        const drift = (Math.random() - 0.5) * 60;
-
-        flake.style.fontSize = size.toFixed(1) + "px";
-        flake.style.left = left.toFixed(2) + "%";
-        flake.style.animationDuration = duration.toFixed(2) + "s";
-        flake.style.animationDelay = delay.toFixed(2) + "s";
-        flake.style.setProperty("--drift", drift.toFixed(0) + "px");
-        container.appendChild(flake);
-      }
-    })();
-
-    // Расписание площадок
-    const SCHEDULE = {
-      "Ухта": [
-        {
-          value: "26 декабря 2026 в 10:00 — Бизнес-инкубатор УГТУ (ул. Сенюкова, 17)",
-          label: "26 декабря в 10:00",
-          address: "Адрес: Бизнес-инкубатор УГТУ, г. Ухта, ул. Сенюкова, 17"
-        }
-      ]
-    };
-
-    const citySelect = document.getElementById("citySelect");
-    const dateSelect = document.getElementById("dateSelect");
-    const addressBox = document.getElementById("addressBox");
-    const childNameInput = document.getElementById("childName");
-    const childAgeInput = document.getElementById("childAge");
-    const phoneInput = document.getElementById("parentPhone");
-    const btnYes = document.getElementById("btnYes");
-    const btnNo = document.getElementById("btnNo");
-    const meetingInput = document.getElementById("parentMeeting");
-    const meetingReq = document.getElementById("meetingReq");
-    const errorBanner = document.getElementById("errorBanner");
-
-    function showError(msg, el) {
-      errorBanner.textContent = msg;
-      errorBanner.classList.add("visible");
-      if (el) {
-        el.classList.add("field-error");
-        el.focus();
-      }
-    }
-
-    function clearError() {
-      errorBanner.classList.remove("visible");
-      document.querySelectorAll(".field-error").forEach(function (node) {
-        node.classList.remove("field-error");
-      });
-    }
-
-    citySelect.addEventListener("change", function () {
-      clearError();
-      const city = citySelect.value;
-      const slots = SCHEDULE[city] || [];
-
-      dateSelect.innerHTML = "";
-      addressBox.classList.remove("visible");
-      addressBox.textContent = "";
-
-      if (slots.length === 1) {
-        const opt = document.createElement("option");
-        opt.value = slots[0].value;
-        opt.textContent = slots[0].label;
-        opt.selected = true;
-        dateSelect.appendChild(opt);
-
-        addressBox.textContent = slots[0].address;
-        addressBox.classList.add("visible");
-      } else {
-        const placeholder = document.createElement("option");
-        placeholder.value = "";
-        placeholder.textContent = "Выберите дату и время";
-        placeholder.disabled = true;
-        placeholder.selected = true;
-        dateSelect.appendChild(placeholder);
-
-        slots.forEach(function (slot) {
-          const opt = document.createElement("option");
-          opt.value = slot.value;
-          opt.textContent = slot.label;
-          dateSelect.appendChild(opt);
-        });
-      }
-
-      if (city === "Сыктывкар") {
-        btnYes.disabled = false;
-        btnNo.disabled = false;
-        meetingReq.style.display = "inline";
-        meetingInput.value = "";
-      } else {
-        btnYes.disabled = true;
-        btnNo.disabled = true;
-        btnYes.classList.remove("active");
-        btnNo.classList.remove("active");
-        meetingReq.style.display = "none";
-        meetingInput.value = "Не требуется";
-      }
-    });
-
-    dateSelect.addEventListener("change", function () {
-      clearError();
-      const city = citySelect.value;
-      const slots = SCHEDULE[city] || [];
-      const found = slots.find(function (s) { return s.value === dateSelect.value; });
-      if (found) {
-        addressBox.textContent = found.address;
-        addressBox.classList.add("visible");
-      }
-    });
-
-    [btnYes, btnNo].forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        if (btn.disabled) return;
-        clearError();
-        btnYes.classList.remove("active");
-        btnNo.classList.remove("active");
-        btn.classList.add("active");
-        meetingInput.value = btn.getAttribute("data-val");
-      });
-    });
-
-    // Жёсткая маска телефона +7 (___) ___-__-__ для ПК и смартфонов
-    function formatRuPhone(raw) {
-      let digits = raw.replace(/\D/g, "");
-      if (!digits) return "";
-      if (digits[0] === "8" || digits[0] === "7") {
-        digits = "7" + digits.slice(1);
-      } else if (digits[0] === "9") {
-        digits = "7" + digits;
-      } else {
-        digits = "7" + digits;
-      }
-      digits = digits.slice(0, 11);
-
-      let res = "+7";
-      if (digits.length > 1) {
-        res += " (" + digits.slice(1, 4);
-      }
-      if (digits.length >= 4) {
-        res += ")";
-      }
-      if (digits.length > 4) {
-        res += " " + digits.slice(4, 7);
-      }
-      if (digits.length > 7) {
-        res += "-" + digits.slice(7, 9);
-      }
-      if (digits.length > 9) {
-        res += "-" + digits.slice(9, 11);
-      }
-      return res;
-    }
-
-    phoneInput.addEventListener("focus", function () {
-      if (!phoneInput.value) {
-        phoneInput.value = "+7 (";
-      }
-    });
-
-    phoneInput.addEventListener("blur", function () {
-      if (phoneInput.value === "+7 (" || phoneInput.value === "+7") {
-        phoneInput.value = "";
-      }
-    });
-
-    phoneInput.addEventListener("input", function () {
-      clearError();
-      const formatted = formatRuPhone(phoneInput.value);
-      phoneInput.value = formatted;
-    });
-
-    childNameInput.addEventListener("input", clearError);
-    childAgeInput.addEventListener("input", function () {
-      clearError();
-      if (childAgeInput.value.length > 2) {
-        childAgeInput.value = childAgeInput.value.slice(0, 2);
-      }
-    });
-
-    // Отправка формы
-    document.getElementById("regForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      clearError();
-
-      const city = citySelect.value.trim();
-      const eventDate = dateSelect.value.trim();
-      const childName = childNameInput.value.trim();
-      const ageNum = parseInt(childAgeInput.value, 10);
-      const phoneDigits = phoneInput.value.replace(/\D/g, "");
-      const parentMeeting = meetingInput.value.trim();
-
-      if (!city) {
-        showError("Пожалуйста, выберите город посещения Ёлки", citySelect);
-        return;
-      }
-      if (!eventDate) {
-        showError("Пожалуйста, выберите дату и время мероприятия", dateSelect);
-        return;
-      }
-      if (!childName) {
-        showError("Пожалуйста, укажите имя ребёнка", childNameInput);
-        return;
-      }
-      if (isNaN(ageNum) || ageNum < 5 || ageNum > 10) {
-        showError("Укажите возраст ребёнка от 5 до 10 лет", childAgeInput);
-        return;
-      }
-      if (phoneDigits.length !== 11) {
-        showError("Введите корректный номер телефона из 11 цифр", phoneInput);
-        return;
-      }
-      if (city === "Сыктывкар" && !parentMeeting) {
-        showError("Пожалуйста, выберите «Да» или «Нет» в вопросе о собрании", null);
-        return;
-      }
-
-      const payload = new URLSearchParams();
-      payload.append("city", city);
-      payload.append("eventDate", eventDate);
-      payload.append("date", eventDate);
-      payload.append("childName", childName);
-      payload.append("childAge", String(ageNum));
-      // Неразрывный пробел перед +7, чтобы Google Таблица не выдавала #ERROR!
-      payload.append("parentPhone", "\u00A0" + phoneInput.value);
-      payload.append("parentMeeting", parentMeeting || "Не требуется");
-
-      try {
-        fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          keepalive: true,
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
-          },
-          body: payload.toString()
-        });
-      } catch (err) {
-        // Игнорируем сетевые ошибки CORS при no-cors
-      }
-
-      document.getElementById("formWrapper").style.display = "none";
-      document.getElementById("successScreen").classList.add("visible");
     });
   </script>
 </body>
